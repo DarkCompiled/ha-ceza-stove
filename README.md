@@ -51,4 +51,4 @@ and think carefully before automating ignition while nobody is home.
 
 If my contributions saved you a few hours of frustration, kept your house warm automatically, or just made your dashboard a little cooler, consider buying me a coffee! It fuels the late-night coding, debugging, and hardware tinkering for the next project.
 
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/darkcompiled)
+<a href="https://www.buymeacoffee.com/darkcompiled" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
