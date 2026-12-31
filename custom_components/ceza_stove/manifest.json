@@ -1,15 +1,25 @@
 {
   "domain": "ceza_stove",
   "name": "Ceza Pellet Stove",
-  "categories": ["climate.thermostats_heating"],
-  "codeowners": ["@DarkCompiled"],
+  "categories": [
+    "climate.thermostats_heating"
+  ],
+  "codeowners": [
+    "@DarkCompiled"
+  ],
   "config_flow": true,
-  "connectivity": ["cloud"],
+  "connectivity": [
+    "cloud"
+  ],
   "documentation": "https://github.com/DarkCompiled/ha-ceza-stove",
   "integration_type": "device",
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/DarkCompiled/ha-ceza-stove/issues",
-  "loggers": ["custom_components.ceza_stove"],
-  "requirements": ["paho-mqtt>=2.0"],
-  "version": "0.1.0"
+  "loggers": [
+    "custom_components.ceza_stove"
+  ],
+  "requirements": [
+    "paho-mqtt>=2.0"
+  ],
+  "version": "0.1.1"
 }
