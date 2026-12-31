@@ -27,7 +27,7 @@ This is an unofficial community project. It is not affiliated with, endorsed by 
 
 ## Manual Install
 
-Requires Home Assistant 2026.3 or newer.
+Requires Home Assistant 2026.9 or newer.
 
 **From a custom repository:** add `https://github.com/DarkCompiled/ha-ceza-stove`
 as a custom repository of type *Integration* (in the Marketplace or HACS),

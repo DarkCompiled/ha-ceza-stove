@@ -6,7 +6,7 @@ from collections.abc import Mapping
 import secrets
 from typing import Any
 
-import voluptuous as vol
+import probatio
 
 from homeassistant.config_entries import (
     ConfigEntry,
@@ -14,8 +14,13 @@ from homeassistant.config_entries import (
     ConfigFlowResult,
     OptionsFlowWithReload,
 )
-from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
+from homeassistant.const import CONF_PASSWORD, CONF_EMAIL
 from homeassistant.core import callback
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .api import CezaAuthError, CezaClient, CezaError, password_hash
 from .const import (
@@ -24,6 +29,34 @@ from .const import (
     CONF_PASSWORD_MD5,
     CONF_VERIFY_SSL,
     DOMAIN,
+)
+
+_USER_SCHEMA = probatio.Schema(
+    {
+        probatio.Required(CONF_EMAIL): TextSelector(
+            TextSelectorConfig(
+                type=TextSelectorType.EMAIL,
+                autocomplete="email",
+            ),
+        ),
+        probatio.Required(probatio.Secret(CONF_PASSWORD)): TextSelector(
+            TextSelectorConfig(
+                type=TextSelectorType.PASSWORD,
+                autocomplete="current-password",
+            ),
+        ),
+    }
+)
+
+_REAUTH_SCHEMA = probatio.Schema(
+    {
+        probatio.Required(probatio.Secret(CONF_PASSWORD)): TextSelector(
+            TextSelectorConfig(
+                type=TextSelectorType.PASSWORD,
+                autocomplete="current-password",
+            ),
+        ),
+    }
 )
 
 
@@ -37,7 +70,7 @@ class CezaConfigFlow(ConfigFlow, domain=DOMAIN):
     async def _async_check(self) -> str | None:
         """Log in and list the stoves. Return an error key on failure."""
         client = CezaClient(
-            self._data[CONF_USERNAME],
+            self._data[CONF_EMAIL],
             self._data[CONF_PASSWORD_MD5],
             self._data[CONF_DEVICE_ID],
         )
@@ -55,7 +88,7 @@ class CezaConfigFlow(ConfigFlow, domain=DOMAIN):
         errors = {}
         if user_input is not None:
             self._data = {
-                CONF_USERNAME: user_input[CONF_USERNAME],
+                CONF_EMAIL: user_input[CONF_EMAIL],
                 CONF_PASSWORD_MD5: password_hash(user_input[CONF_PASSWORD]),
                 # A new ID, so this does not take over another client's session.
                 CONF_DEVICE_ID: secrets.token_hex(4),
@@ -71,12 +104,7 @@ class CezaConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(CONF_USERNAME): str,
-                    vol.Required(CONF_PASSWORD): str,
-                }
-            ),
+            data_schema=_USER_SCHEMA,
             errors=errors,
         )
 
@@ -87,7 +115,9 @@ class CezaConfigFlow(ConfigFlow, domain=DOMAIN):
             return await self._async_finish(user_input[CONF_MAC])
         return self.async_show_form(
             step_id="stove",
-            data_schema=vol.Schema({vol.Required(CONF_MAC): vol.In(self._stoves)}),
+            data_schema=probatio.Schema(
+                {probatio.Required(CONF_MAC): probatio.In(self._stoves)}
+            ),
         )
 
     async def _async_finish(self, mac: str) -> ConfigFlowResult:
@@ -118,7 +148,8 @@ class CezaConfigFlow(ConfigFlow, domain=DOMAIN):
                 return self.async_update_reload_and_abort(entry, data=self._data)
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Required(CONF_PASSWORD): str}),
+            data_schema=_REAUTH_SCHEMA,
+            description_placeholders={CONF_EMAIL: entry.data[CONF_EMAIL]},
             errors=errors,
         )
 
@@ -137,7 +168,7 @@ class CezaOptionsFlow(OptionsFlowWithReload):
         current = self.config_entry.options.get(CONF_VERIFY_SSL, True)
         return self.async_show_form(
             step_id="init",
-            data_schema=vol.Schema(
-                {vol.Required(CONF_VERIFY_SSL, default=current): bool}
+            data_schema=probatio.Schema(
+                {probatio.Required(CONF_VERIFY_SSL, default=current): bool}
             ),
         )
