@@ -3,7 +3,14 @@ from homeassistant.components.sensor import (
     SensorEntity,
     SensorStateClass,
 )
-from homeassistant.const import UnitOfPressure, UnitOfTemperature
+from homeassistant.const import (
+    EntityCategory,
+    REVOLUTIONS_PER_MINUTE,
+    UnitOfPressure,
+    UnitOfTemperature,
+    UnitOfTime,
+    UnitOfVolumeFlowRate,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -13,11 +20,23 @@ from .entity import CezaEntity
 
 TEMPERATURE = (SensorDeviceClass.TEMPERATURE, UnitOfTemperature.CELSIUS)
 PRESSURE = (SensorDeviceClass.PRESSURE, UnitOfPressure.BAR)
+DURATION = (SensorDeviceClass.DURATION, UnitOfTime.SECONDS)
+AIRFLOW = (SensorDeviceClass.VOLUME_FLOW_RATE, UnitOfVolumeFlowRate.LITERS_PER_MINUTE)
+ROTATIONAL_SPEED = (None, REVOLUTIONS_PER_MINUTE)
+
+DIAGNOSTICS = {
+    "D002": "control_board_code",
+    "D003": "security_code",
+    "D011": "parameters_code",
+}
 
 # code: (key, (device class, unit) or None for text)
 SENSORS = {
     "D009": ("state", None),
     "D012": ("alarms", None),
+    "D150": ("pellet_feeder_duty_cycle", DURATION),
+    "D505": ("airflow", AIRFLOW),
+    "D506": ("smoke_extractor_speed", ROTATIONAL_SPEED),
     "D507": ("smoke_temperature", TEMPERATURE),
     "D508": ("room_temperature", TEMPERATURE),
     "D509": ("water_temperature", TEMPERATURE),
@@ -34,17 +53,27 @@ async def async_setup_entry(
         CezaSensor(entry.runtime_data, code, key, kind)
         for code, (key, kind) in SENSORS.items()
     )
+    async_add_entities(
+        CezaSensor(entry.runtime_data, code, key, None, diagnostic=True)
+        for code, key in DIAGNOSTICS.items()
+    )
     async_add_entities([CezaAlarmDescription(entry.runtime_data)])
 
 
 class CezaSensor(CezaEntity, SensorEntity):
-    def __init__(self, coordinator, code, key, kind) -> None:
+    def __init__(self, coordinator, code, key, kind, *, diagnostic=False) -> None:
         super().__init__(coordinator, code, key)
         self._numeric = kind is not None
+        if diagnostic:
+            self._attr_entity_category = EntityCategory.DIAGNOSTIC
         if kind:
             self._attr_device_class, self._attr_native_unit_of_measurement = kind
             self._attr_state_class = SensorStateClass.MEASUREMENT
-            self._attr_suggested_display_precision = 1
+            self._attr_suggested_display_precision = 0 if code == "D506" else 1
+            if code == "D505":
+                self._attr_suggested_unit_of_measurement = (
+                    UnitOfVolumeFlowRate.LITERS_PER_MINUTE
+                )
 
     @property
     def native_value(self):

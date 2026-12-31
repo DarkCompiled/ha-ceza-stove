@@ -42,6 +42,24 @@
   },
   "entity": {
     "sensor": {
+      "control_board_code": {
+        "name": "Control board code"
+      },
+      "security_code": {
+        "name": "Security code"
+      },
+      "parameters_code": {
+        "name": "Parameters code"
+      },
+      "pellet_feeder_duty_cycle": {
+        "name": "Pellet feeder duty cycle"
+      },
+      "airflow": {
+        "name": "Airflow"
+      },
+      "smoke_extractor_speed": {
+        "name": "Smoke extractor speed"
+      },
       "state": {
         "name": "State"
       },

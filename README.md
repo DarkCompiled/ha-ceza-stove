@@ -42,6 +42,8 @@ and sign in with your stove app account.
 ## Entities
 
 - Sensors: raw state and alarm code, alarm description, smoke, room and water temperature, water pressure
+- Sensors: smoke extractor speed, airflow and pellet feeder duty cycle
+- Diagnostic sensors: control board, security and parameters codes
 - Problem sensors: stove alarm, door, service, pellets, airflow, pressure and probe failures
 - Switches: power, automatic on/off
 - Numbers: room and water target temperature
@@ -74,6 +76,8 @@ your device's entity page; they may differ. The automatic on/off switch selects
 automatic when on and manual when off. The state history graph can help show
 how long the stove has been in each reported state, provided the Recorder
 integration records that entity.
+
+Replace `pellet_stove` prefix with your device id.
 
 ```yaml
 type: vertical-stack
