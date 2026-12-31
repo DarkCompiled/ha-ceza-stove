@@ -46,3 +46,9 @@ verification. This makes the connection less secure.
 
 This controls a combustion appliance. Do not rely on it as a safety system,
 and think carefully before automating ignition while nobody is home.
+
+## Enjoy!
+
+If my contributions saved you a few hours of frustration, kept your house warm automatically, or just made your dashboard a little cooler, consider buying me a coffee! It fuels the late-night coding, debugging, and hardware tinkering for the next project.
+
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/darkcompiled)
