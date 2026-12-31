@@ -13,7 +13,17 @@ This is an unofficial community project. It is not affiliated with, endorsed by 
 - Do not contact Ceza Srl and Solzaima support about this integration. They will not help you with it.
 - The software is provided for educational and research purposes, without warranty of any kind (see LICENSE). You use it at your own risk, including the risk of a blocked account.
 
-## Install
+## Quick install
+
+**1. Add and download the integration**
+
+[![Open this repository in your Home Assistant instance.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=darkcompiled&repository=ha-ceza-stove&category=integration)
+
+**2. Restart Home Assistant if asked, then set it up**
+
+[![Start setting up the integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ceza_stove)
+
+## Manual Install
 
 Requires Home Assistant 2026.3 or newer.
 
