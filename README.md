@@ -1,5 +1,7 @@
 # Ceza Pellet Stove for Home Assistant
 
+[![Validate with hassfest](https://github.com/DarkCompiled/ha-ceza-stove/actions/workflows/hassfest.yaml/badge.svg)](https://github.com/DarkCompiled/ha-ceza-stove/actions/workflows/hassfest.yaml) [![Validate with Marketplace](https://github.com/DarkCompiled/ha-ceza-stove/actions/workflows/validate.yml/badge.svg)](https://github.com/DarkCompiled/ha-ceza-stove/actions/workflows/validate.yml)
+
 Unofficial integration for pellet stoves connected to the Ceza cloud
 ("My Stove Remote"). Originally written for a Solzaima Douro 23 kW.
 Not affiliated with Ceza Srl or Solzaima.
