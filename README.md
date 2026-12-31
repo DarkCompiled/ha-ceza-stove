@@ -2,7 +2,16 @@
 
 Unofficial integration for pellet stoves connected to the Ceza cloud
 ("My Stove Remote"). Originally written for a Solzaima Douro 23 kW.
-Not affiliated with Ceza or Solzaima.
+Not affiliated with Ceza Srl or Solzaima.
+
+## Disclaimer
+
+This is an unofficial community project. It is not affiliated with, endorsed by or supported by Ceza Srl, Solzaima, or any of its subsidiaries. "Ceza Srl" and "Solzaima" are trademarks of their respective owners.
+
+- The integration relies on an API that is not public and not documented. It can change or stop working at any time.
+- Ceza Srl and Solzaima have not reviewed or approved this integration. Whether its use complies with the terms of use is your own responsibility.
+- Do not contact Ceza Srl and Solzaima support about this integration. They will not help you with it.
+- The software is provided for educational and research purposes, without warranty of any kind (see LICENSE). You use it at your own risk, including the risk of a blocked account.
 
 ## Install
 
