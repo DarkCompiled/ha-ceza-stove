@@ -41,12 +41,67 @@ and sign in with your stove app account.
 
 ## Entities
 
-- Sensors: state, alarms, smoke, room and water temperature, water pressure
-- Problem sensors: door, service, pellets, airflow, pressure and probe failures
+- Sensors: raw state and alarm code, alarm description, smoke, room and water temperature, water pressure
+- Problem sensors: stove alarm, door, service, pellets, airflow, pressure and probe failures
 - Switches: power, automatic on/off
 - Numbers: room and water target temperature
 
 Values arrive live over MQTT, with a poll every 5 minutes as a fallback.
+
+The alarm description interprets codes 1–8;
+code 0 means no alarm. Other nonzero codes show as **Other alarm**, including
+the additional entries commented out in that configuration. The raw alarm
+sensor retains the code, and the stove alarm problem sensor is on for any
+nonzero numeric code. Missing or invalid codes are not treated as clear.
+Alarm meanings can differ by model; check the stove's display and manual.
+Warnings are separate from alarms and may be reported independently.
+
+The app's configuration specifies room targets of 5–40 °C and water targets of
+50–80 °C, both in 1 °C steps. Check your stove's own limits before changing a
+target: they may differ by model. Updating this integration does not itself
+change the stove's targets. The temperature and pressure sensors suggest one
+decimal place for display; existing entity display settings can override this.
+
+The state sensor exposes the raw stove state. The code treats codes `2`, `3`,
+`4` and `6` as status active. Usually `2` and `6` means `fire-up` and a `4`
+means `fire-down`; these suggest transitions, but do not prove their meaning.
+In particular, active should not be assumed to mean that the stove is burning.
+
+### Example dashboard
+
+This uses built-in cards. Replace the example entity IDs with the IDs shown on
+your device's entity page; they may differ. The automatic on/off switch selects
+automatic when on and manual when off. The state history graph can help show
+how long the stove has been in each reported state, provided the Recorder
+integration records that entity.
+
+```yaml
+type: vertical-stack
+cards:
+  - type: entities
+    title: Pellet stove
+    entities:
+      - entity: switch.pellet_stove_power
+      - entity: sensor.pellet_stove_state
+      - entity: sensor.pellet_stove_smoke_temperature
+      - entity: sensor.pellet_stove_room_temperature
+      - entity: sensor.pellet_stove_water_temperature
+      - entity: sensor.pellet_stove_water_pressure
+      - entity: binary_sensor.pellet_stove_stove_alarm
+      - entity: sensor.pellet_stove_alarms
+      - entity: sensor.pellet_stove_alarm_description
+  - type: entities
+    title: Settings
+    entities:
+      - entity: switch.pellet_stove_automatic_on_off
+      - entity: number.pellet_stove_room_target_temperature
+      - entity: number.pellet_stove_water_target_temperature
+  - type: history-graph
+    title: Stove state history
+    hours_to_show: 24
+    entities:
+      - entity: sensor.pellet_stove_state
+```
 
 ## Troubleshooting
 

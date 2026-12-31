@@ -6,9 +6,9 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .coordinator import CezaConfigEntry
 from .entity import CezaEntity
 
-# code: (key, min, max). Check these against the limits on your stove.
+# code: (key, min, max), based on the stove app's UI configuration.
 SETPOINTS = {
-    "E001": ("room_setpoint", 10, 30),
+    "E001": ("room_setpoint", 5, 40),
     "E200": ("water_setpoint", 40, 80),
 }
 

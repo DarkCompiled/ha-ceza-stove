@@ -48,6 +48,21 @@
       "alarms": {
         "name": "Alarms"
       },
+      "alarm_description": {
+        "name": "Alarm description",
+        "state": {
+          "no_alarm": "No alarm",
+          "ignition_failure": "Ignition failure",
+          "flame_extinguished": "Flame extinguished",
+          "pellet_hopper_overtemperature": "Pellet hopper temperature too high",
+          "smoke_overtemperature": "Smoke temperature too high",
+          "smoke_pressure": "Smoke pressure switch alarm",
+          "combustion_airflow": "Combustion airflow alarm",
+          "door_open": "Door open",
+          "smoke_extractor_failure": "Smoke extractor failure",
+          "other": "Other alarm"
+        }
+      },
       "smoke_temperature": {
         "name": "Smoke temperature"
       },
@@ -62,6 +77,9 @@
       }
     },
     "binary_sensor": {
+      "stove_alarm": {
+        "name": "Stove alarm"
+      },
       "door_open": {
         "name": "Door open"
       },
@@ -72,13 +90,13 @@
         "name": "Water pressure warning"
       },
       "room_sensor_failure": {
-        "name": "Room sensor failure"
+        "name": "Air temperature sensor failure"
       },
       "water_sensor_failure": {
         "name": "Water sensor failure"
       },
       "airflow_failure": {
-        "name": "Airflow failure"
+        "name": "Airflow sensor failure"
       },
       "low_pellets": {
         "name": "Low pellets"
