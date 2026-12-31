@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ceza account",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "stove": {
+        "title": "Choose a stove",
+        "data": {
+          "mac": "Stove MAC address"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid username or password",
+      "cannot_connect": "Cannot connect to the Ceza service"
+    },
+    "abort": {
+      "already_configured": "This stove is already set up",
+      "no_stoves": "No stoves found on this account",
+      "reauth_successful": "Signed in again"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "verify_ssl": "Verify the MQTT server certificate"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "State"
+      },
+      "alarms": {
+        "name": "Alarms"
+      },
+      "smoke_temperature": {
+        "name": "Smoke temperature"
+      },
+      "room_temperature": {
+        "name": "Room temperature"
+      },
+      "water_temperature": {
+        "name": "Water temperature"
+      },
+      "water_pressure": {
+        "name": "Water pressure"
+      }
+    },
+    "binary_sensor": {
+      "door_open": {
+        "name": "Door open"
+      },
+      "service": {
+        "name": "Service due"
+      },
+      "water_pressure_warning": {
+        "name": "Water pressure warning"
+      },
+      "room_sensor_failure": {
+        "name": "Room sensor failure"
+      },
+      "water_sensor_failure": {
+        "name": "Water sensor failure"
+      },
+      "airflow_failure": {
+        "name": "Airflow failure"
+      },
+      "low_pellets": {
+        "name": "Low pellets"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Power"
+      },
+      "auto_on_off": {
+        "name": "Automatic on/off"
+      }
+    },
+    "number": {
+      "room_setpoint": {
+        "name": "Room target temperature"
+      },
+      "water_setpoint": {
+        "name": "Water target temperature"
+      }
+    }
+  }
+}
