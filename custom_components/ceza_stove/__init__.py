@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from homeassistant.const import CONF_USERNAME, Platform
+from homeassistant.const import CONF_EMAIL, Platform
 from homeassistant.core import HomeAssistant
 
 from .api import CezaClient
@@ -20,7 +20,7 @@ PLATFORMS = [
 
 async def async_setup_entry(hass: HomeAssistant, entry: CezaConfigEntry) -> bool:
     client = CezaClient(
-        entry.data[CONF_USERNAME],
+        entry.data[CONF_EMAIL],
         entry.data[CONF_PASSWORD_MD5],
         entry.data[CONF_DEVICE_ID],
     )
