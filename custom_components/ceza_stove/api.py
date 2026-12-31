@@ -6,7 +6,6 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import threading
 
-from dateutil.parser import parse
 import requests
 
 BASE_URL = "https://my-ceza.azurewebsites.net/api/user"
@@ -27,7 +26,7 @@ def password_hash(password: str) -> str:
 
 
 def parse_utc(text: str) -> datetime:
-    value = parse(str(text))
+    value = datetime.fromisoformat(str(text))
     return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
 
 
