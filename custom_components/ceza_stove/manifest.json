@@ -1,7 +1,7 @@
 {
   "domain": "ceza_stove",
   "name": "Ceza Pellet Stove",
-  "category": ["climate.thermostats_heating"],
+  "categories": ["climate.thermostats_heating"],
   "connectivity": ["cloud"],
   "codeowners": ["@DarkCompiled"],
   "config_flow": true,
