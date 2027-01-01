@@ -138,6 +138,34 @@ class SensorTests(unittest.IsolatedAsyncioTestCase):
         self.coordinator.data["D505"] = "invalid"
         self.assertIsNone(self.entities["test_D505"].native_value)
 
+    async def test_stove_state_descriptions_and_raw_code(self):
+        entity = self.entities["test_D009"]
+        translations = json.loads(
+            (COMPONENT / "translations" / "en.json").read_text(encoding="utf-8")
+        )["entity"]["sensor"]["state"]["state"]
+        self.assertEqual(entity._attr_device_class, "enum")
+        for code, state, label in (
+            ("1", "off", "Off"),
+            ("2", "activating", "Activating"),
+            ("3", "on", "On"),
+            ("4", "deactivating", "Deactivating"),
+            ("5", "fault", "Fault"),
+            ("6", "other", "Other state"),
+            ("999", "other", "Other state"),
+        ):
+            with self.subTest(code=code):
+                self.coordinator.data["D009"] = code
+                self.assertEqual(entity.native_value, state)
+                self.assertIn(state, entity._attr_options)
+                self.assertEqual(translations[state], label)
+                self.assertEqual(entity.extra_state_attributes["raw_code"], code)
+
+        self.coordinator.data["D009"] = ""
+        self.assertIsNone(entity.native_value)
+        del self.coordinator.data["D009"]
+        self.assertIsNone(entity.native_value)
+        self.assertFalse(entity.available)
+
     async def test_new_entities_have_translations(self):
         translations = json.loads(
             (COMPONENT / "translations" / "en.json").read_text(encoding="utf-8")

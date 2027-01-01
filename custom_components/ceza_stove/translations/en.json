@@ -61,7 +61,15 @@
         "name": "Smoke extractor speed"
       },
       "state": {
-        "name": "State"
+        "name": "State",
+        "state": {
+          "off": "Off",
+          "activating": "Activating",
+          "on": "On",
+          "deactivating": "Deactivating",
+          "fault": "Fault",
+          "other": "Other state"
+        }
       },
       "alarms": {
         "name": "Alarms"

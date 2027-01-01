@@ -9,7 +9,7 @@ from .entity import CezaEntity
 # code: (key, min, max), based on the stove app's UI configuration.
 SETPOINTS = {
     "E001": ("room_setpoint", 5, 40),
-    "E200": ("water_setpoint", 40, 80),
+    "E200": ("water_setpoint", 50, 80),
 }
 
 

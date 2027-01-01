@@ -43,7 +43,7 @@ and sign in with your stove app account.
 
 ## Entities
 
-- Sensors: raw state and alarm code, alarm description, smoke, room and water temperature, water pressure
+- Sensors: descriptive state, raw alarm code, alarm description, smoke, room and water temperature, water pressure
 - Sensors: smoke extractor speed, airflow and pellet feeder duty cycle
 - Diagnostic sensors: control board, security and parameters codes
 - Problem sensors: stove alarm, door, service, pellets, airflow, pressure and probe failures
@@ -66,10 +66,12 @@ target: they may differ by model. Updating this integration does not itself
 change the stove's targets. The temperature and pressure sensors suggest one
 decimal place for display; existing entity display settings can override this.
 
-The state sensor exposes the raw stove state. The code treats codes `2`, `3`,
-`4` and `6` as status active. Usually `2` and `6` means `fire-up` and a `4`
-means `fire-down`; these suggest transitions, but do not prove their meaning.
-In particular, active should not be assumed to mean that the stove is burning.
+The state sensor translates codes `1`–`5` as off, activating, on,
+deactivating and fault. Other codes appear as **Other state**; the original
+code is available in the sensor's `raw_code` attribute. Automations that
+previously matched numeric state values must be updated to use the new state
+keys (`off`, `activating`, `on`, `deactivating`, `fault` or `other`).
+State meanings can differ by model; check the stove's display and manual.
 
 ### Example dashboard
 

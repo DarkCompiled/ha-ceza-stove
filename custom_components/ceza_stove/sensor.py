@@ -30,9 +30,16 @@ DIAGNOSTICS = {
     "D011": "parameters_code",
 }
 
+STOVE_STATES = {
+    "1": "off",
+    "2": "activating",
+    "3": "on",
+    "4": "deactivating",
+    "5": "fault",
+}
+
 # code: (key, (device class, unit) or None for text)
 SENSORS = {
-    "D009": ("state", None),
     "D012": ("alarms", None),
     "D150": ("pellet_feeder_duty_cycle", DURATION),
     "D505": ("airflow", AIRFLOW),
@@ -57,7 +64,9 @@ async def async_setup_entry(
         CezaSensor(entry.runtime_data, code, key, None, diagnostic=True)
         for code, key in DIAGNOSTICS.items()
     )
-    async_add_entities([CezaAlarmDescription(entry.runtime_data)])
+    async_add_entities(
+        [CezaStoveState(entry.runtime_data), CezaAlarmDescription(entry.runtime_data)]
+    )
 
 
 class CezaSensor(CezaEntity, SensorEntity):
@@ -78,6 +87,23 @@ class CezaSensor(CezaEntity, SensorEntity):
     @property
     def native_value(self):
         return self.number_value() if self._numeric else self.raw_value
+
+
+class CezaStoveState(CezaEntity, SensorEntity):
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = [*STOVE_STATES.values(), "other"]
+
+    def __init__(self, coordinator) -> None:
+        super().__init__(coordinator, "D009", "state")
+
+    @property
+    def native_value(self) -> str | None:
+        value = self.raw_value
+        return STOVE_STATES.get(value, "other") if value else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, str | None]:
+        return {"raw_code": self.raw_value}
 
 
 class CezaAlarmDescription(CezaEntity, SensorEntity):
