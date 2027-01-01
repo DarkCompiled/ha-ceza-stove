@@ -4,7 +4,7 @@
       "user": {
         "title": "Ceza account",
         "data": {
-          "username": "Email",
+          "email": "Email",
           "password": "Password"
         }
       },
