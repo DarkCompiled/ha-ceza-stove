@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from homeassistant.const import CONF_EMAIL, Platform
+from homeassistant.const import CONF_EMAIL, CONF_USERNAME, Platform
 from homeassistant.core import HomeAssistant
 
 from .api import CezaClient
@@ -16,6 +16,19 @@ PLATFORMS = [
     Platform.SENSOR,
     Platform.SWITCH,
 ]
+
+
+async def async_migrate_entry(hass: HomeAssistant, entry: CezaConfigEntry) -> bool:
+    """Migrate older config entries to the current version."""
+    if entry.version > 2:
+        return False
+    if entry.version == 1:
+        data = dict(entry.data)
+        if CONF_USERNAME in data:
+            username = data.pop(CONF_USERNAME)
+            data.setdefault(CONF_EMAIL, username)
+        hass.config_entries.async_update_entry(entry, data=data, version=2)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: CezaConfigEntry) -> bool:
