@@ -115,7 +115,9 @@ cards:
 
 If values only change every 5 minutes, check the log. For a certificate error,
 open the integration's **Configure** dialog and turn off certificate
-verification. This makes the connection less secure.
+verification. This makes the connection less secure. Live status messages
+without a usable stove MAC address are ignored to prevent updates from being
+applied to the wrong stove; polling remains available as a fallback.
 
 ## Safety
 

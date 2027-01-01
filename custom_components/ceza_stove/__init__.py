@@ -44,6 +44,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: CezaConfigEntry) -> bool
 
     listener = CezaListener(
         client,
+        coordinator.mac,
         entry.options.get(CONF_VERIFY_SSL, True),
         lambda statuses: hass.loop.call_soon_threadsafe(
             coordinator.async_merge, statuses

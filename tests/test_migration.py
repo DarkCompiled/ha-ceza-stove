@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import types
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 COMPONENT = Path(__file__).resolve().parents[1] / "custom_components" / "ceza_stove"
 
@@ -78,3 +78,27 @@ class MigrationTests(unittest.IsolatedAsyncioTestCase):
                     await self.integration.async_migrate_entry(hass, entry), expected
                 )
                 hass.config_entries.async_update_entry.assert_not_called()
+
+    async def test_setup_passes_stove_mac_to_listener(self):
+        coordinator = types.SimpleNamespace(
+            mac="AA:BB:CC:DD:EE:01",
+            async_config_entry_first_refresh=AsyncMock(),
+            async_merge=Mock(),
+        )
+        hass = types.SimpleNamespace(
+            config_entries=types.SimpleNamespace(async_forward_entry_setups=AsyncMock()),
+            loop=Mock(),
+        )
+        entry = types.SimpleNamespace(
+            data={"email": "example", "password_md5": "hash", "device_id": "id"},
+            options={},
+            async_start_reauth=Mock(),
+            async_on_unload=Mock(),
+        )
+        with (
+            patch.object(self.integration, "CezaClient"),
+            patch.object(self.integration, "CezaCoordinator", return_value=coordinator),
+            patch.object(self.integration, "CezaListener") as listener,
+        ):
+            self.assertTrue(await self.integration.async_setup_entry(hass, entry))
+        self.assertEqual(listener.call_args.args[1], coordinator.mac)

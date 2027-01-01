@@ -23,12 +23,14 @@ class CezaListener(threading.Thread):
     def __init__(
         self,
         client: CezaClient,
+        mac: str,
         verify_ssl: bool,
         on_statuses: Callable[[dict[str, str]], None],
         on_auth_error: Callable[[], None],
     ) -> None:
         super().__init__(name="ceza_stove_mqtt", daemon=True)
         self._api = client
+        self._mac = mac.strip().casefold()
         self._verify_ssl = verify_ssl
         self._on_statuses = on_statuses
         self._on_auth_error = on_auth_error
@@ -70,7 +72,14 @@ class CezaListener(threading.Thread):
 
         def on_message(client, userdata, msg):
             try:
-                values = json.loads(msg.payload)["stoveStatus"]["values"]
+                stove_status = json.loads(msg.payload)["stoveStatus"]
+                mac = stove_status.get("macaddr")
+                if not isinstance(mac, str) or not mac.strip():
+                    _LOGGER.warning("Ignored stove status without a valid MAC address")
+                    return
+                if mac.strip().casefold() != self._mac:
+                    return
+                values = stove_status["values"]
                 statuses = clean(values)
             except (ValueError, KeyError, TypeError, AttributeError):
                 _LOGGER.debug("Ignored MQTT message")
