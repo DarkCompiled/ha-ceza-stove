@@ -5,11 +5,20 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 import hashlib
 import threading
+from typing import TypedDict
 
 import requests
 
 BASE_URL = "https://my-ceza.azurewebsites.net/api/user"
 TIMEOUT = 30
+
+
+class CezaStove(TypedDict):
+    """Stove details needed during setup."""
+
+    macaddress: str
+    name: str
+    online: bool
 
 
 class CezaError(Exception):
@@ -102,10 +111,32 @@ class CezaClient:
                 raise CezaError(f"{method} failed (HTTP {response.status_code})")
             return response
 
-    def get_stoves(self) -> list[str]:
-        """Return the MAC addresses of the stoves on the account."""
-        stoves = self._request("GET", "stoves").json()["stoves"]
-        return [stove["macaddress"] for stove in stoves]
+    def get_stoves(self) -> list[CezaStove]:
+        """Return the account's stove names, connection states and MAC addresses."""
+        response = self._request("GET", "stoves")
+        try:
+            data = response.json()
+        except ValueError as err:
+            raise CezaError("Invalid stove list response") from err
+        if not isinstance(data, dict) or not isinstance(data.get("stoves"), list):
+            raise CezaError("Invalid stove list response")
+
+        stoves: list[CezaStove] = []
+        for stove in data["stoves"]:
+            if not isinstance(stove, dict):
+                raise CezaError("Invalid stove details in response")
+            mac = stove.get("macaddress")
+            name = stove.get("name")
+            online = stove.get("online")
+            if (
+                not isinstance(mac, str)
+                or not mac.strip()
+                or not isinstance(name, str)
+                or not isinstance(online, bool)
+            ):
+                raise CezaError("Invalid stove details in response")
+            stoves.append({"macaddress": mac, "name": name, "online": online})
+        return stoves
 
     def get_statuses(self, mac: str) -> dict[str, str]:
         data = self._request("GET", f"stoves/{mac}/statuses").json()

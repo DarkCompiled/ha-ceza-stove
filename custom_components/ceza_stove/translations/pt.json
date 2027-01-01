@@ -1,0 +1,10 @@
+{
+  "selector": {
+    "stove_status": {
+      "options": {
+        "online": "Conectado",
+        "offline": "Desconectado"
+      }
+    }
+  }
+}

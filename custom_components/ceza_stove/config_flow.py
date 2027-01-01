@@ -17,12 +17,16 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_PASSWORD, CONF_EMAIL
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
+    SelectOptionDict,
+    SelectSelector,
+    SelectSelectorConfig,
     TextSelector,
     TextSelectorConfig,
     TextSelectorType,
 )
+from homeassistant.helpers.translation import async_get_translations
 
-from .api import CezaAuthError, CezaClient, CezaError, password_hash
+from .api import CezaAuthError, CezaClient, CezaError, CezaStove, password_hash
 from .const import (
     CONF_DEVICE_ID,
     CONF_MAC,
@@ -65,7 +69,7 @@ class CezaConfigFlow(ConfigFlow, domain=DOMAIN):
 
     def __init__(self) -> None:
         self._data: dict[str, str] = {}
-        self._stoves: list[str] = []
+        self._stoves: list[CezaStove] = []
 
     async def _async_check(self) -> str | None:
         """Log in and list the stoves. Return an error key on failure."""
@@ -97,8 +101,6 @@ class CezaConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = error
             elif not self._stoves:
                 return self.async_abort(reason="no_stoves")
-            elif len(self._stoves) == 1:
-                return await self._async_finish(self._stoves[0])
             else:
                 return await self.async_step_stove()
 
@@ -113,10 +115,34 @@ class CezaConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         if user_input is not None:
             return await self._async_finish(user_input[CONF_MAC])
+        translations = await async_get_translations(
+            self.hass, self.hass.config.language, "selector", integrations={DOMAIN}
+        )
+        online_label = translations[
+            f"component.{DOMAIN}.selector.stove_status.options.online"
+        ]
+        offline_label = translations[
+            f"component.{DOMAIN}.selector.stove_status.options.offline"
+        ]
         return self.async_show_form(
             step_id="stove",
             data_schema=probatio.Schema(
-                {probatio.Required(CONF_MAC): probatio.In(self._stoves)}
+                {
+                    probatio.Required(CONF_MAC): SelectSelector(
+                        SelectSelectorConfig(
+                            options=[
+                                SelectOptionDict(
+                                    value=stove["macaddress"],
+                                    label=(
+                                        f'{stove["name"]} ({stove["macaddress"]}) - '
+                                        f'{online_label if stove["online"] else offline_label}'
+                                    ),
+                                )
+                                for stove in self._stoves
+                            ]
+                        )
+                    )
+                }
             ),
         )
 

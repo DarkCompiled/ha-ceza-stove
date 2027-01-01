@@ -11,7 +11,7 @@
       "stove": {
         "title": "Choose a stove",
         "data": {
-          "mac": "Stove MAC address"
+          "mac": "Stove"
         }
       },
       "reauth_confirm": {
@@ -29,6 +29,14 @@
       "already_configured": "This stove is already set up",
       "no_stoves": "No stoves found on this account",
       "reauth_successful": "Signed in again"
+    }
+  },
+  "selector": {
+    "stove_status": {
+      "options": {
+        "online": "Online",
+        "offline": "Offline"
+      }
     }
   },
   "options": {

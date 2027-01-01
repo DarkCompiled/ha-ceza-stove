@@ -39,7 +39,11 @@ download it and restart Home Assistant.
 `custom_components` folder of your configuration and restart.
 
 Then go to **Settings → Devices & services → Add integration → Ceza Pellet Stove**
-and sign in with your stove app account.
+and sign in with your stove app account. Choose a stove from the list, which
+shows each stove's name, MAC address and online status. To add another stove
+from the same account, repeat setup and choose that stove. Existing installations
+do not need to be set up again. Online status labels use Home Assistant's system
+language, which may differ from an individual user's interface language.
 
 ## Entities
 

@@ -57,6 +57,10 @@ class MigrationTests(unittest.IsolatedAsyncioTestCase):
     async def test_v1_entries_are_migrated(self):
         for data, expected in (
             ({"username": "old", "device_id": "id"}, {"email": "old", "device_id": "id"}),
+            (
+                {"username": "old", "device_id": "id", "password_md5": "hash", "mac": "AA:00"},
+                {"email": "old", "device_id": "id", "password_md5": "hash", "mac": "AA:00"},
+            ),
             ({"email": "new", "device_id": "id"}, {"email": "new", "device_id": "id"}),
             ({"username": "old", "email": "new"}, {"email": "new"}),
         ):
@@ -90,15 +94,19 @@ class MigrationTests(unittest.IsolatedAsyncioTestCase):
             loop=Mock(),
         )
         entry = types.SimpleNamespace(
-            data={"email": "example", "password_md5": "hash", "device_id": "id"},
+            data={
+                "email": "example", "password_md5": "hash", "device_id": "id",
+                "mac": "AA:BB:CC:DD:EE:01",
+            },
             options={},
             async_start_reauth=Mock(),
             async_on_unload=Mock(),
         )
         with (
-            patch.object(self.integration, "CezaClient"),
-            patch.object(self.integration, "CezaCoordinator", return_value=coordinator),
+            patch.object(self.integration, "CezaClient") as create_client,
+            patch.object(self.integration, "CezaCoordinator", return_value=coordinator) as create_coordinator,
             patch.object(self.integration, "CezaListener") as listener,
         ):
             self.assertTrue(await self.integration.async_setup_entry(hass, entry))
+        create_coordinator.assert_called_once_with(hass, entry, create_client.return_value)
         self.assertEqual(listener.call_args.args[1], coordinator.mac)
